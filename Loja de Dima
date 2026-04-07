@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flex City ULTRA 💎</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+
+.card {
+  background: #1e293b;
+  margin: 15px auto;
+  padding: 15px;
+  border-radius: 10px;
+  max-width: 400px;
+}
+
+button {
+  background: #38bdf8;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="login">
+  <h2>🔐 Login</h2>
+  <input type="text" id="nome" placeholder="Seu nome">
+  <br><br>
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="jogo" style="display:none;">
+
+<div class="card">
+  <h2 id="player"></h2>
+  <h3>💎 Diamantes: <span id="total">0</span></h3>
+</div>
+
+<div class="card">
+  <button onclick="ganhar()">Ganhar 💎</button>
+</div>
+
+<div class="card">
+  <h3>🛒 Loja</h3>
+  <button onclick="comprar(100)">Auto +1 💎</button><br>
+  <button onclick="comprar(300)">Auto +5 💎</button><br>
+  <button onclick="comprar(500)">Super bônus</button>
+</div>
+
+<div class="card">
+  <button onclick="bonus()">🎁 Bônus Diário</button>
+</div>
+
+</div>
+
+<script>
+let nome = localStorage.getItem("nome");
+let diamantes = parseInt(localStorage.getItem("diamantes")) || 0;
+let auto = parseInt(localStorage.getItem("auto")) || 0;
+
+if (nome) iniciar();
+
+function entrar() {
+  nome = document.getElementById("nome").value;
+  localStorage.setItem("nome", nome);
+  iniciar();
+}
+
+function iniciar() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("jogo").style.display = "block";
+  document.getElementById("player").innerText = "Player: " + nome;
+  atualizar();
+}
+
+function ganhar() {
+  diamantes += Math.floor(Math.random()*10)+1;
+  atualizar();
+}
+
+function comprar(valor) {
+  if (diamantes < valor) {
+    alert("Sem diamantes!");
+    return;
+  }
+
+  diamantes -= valor;
+
+  if (valor == 100) auto += 1;
+  if (valor == 300) auto += 5;
+  if (valor == 500) diamantes += 200;
+
+  atualizar();
+}
+
+function bonus() {
+  let hoje = new Date().toDateString();
+
+  if (localStorage.getItem("bonus") === hoje) {
+    alert("Já pegou hoje!");
+    return;
+  }
+
+  diamantes += 100;
+  localStorage.setItem("bonus", hoje);
+  atualizar();
+}
+
+function atualizar() {
+  document.getElementById("total").innerText = diamantes;
+  localStorage.setItem("diamantes", diamantes);
+  localStorage.setItem("auto", auto);
+}
+
+setInterval(() => {
+  diamantes += auto;
+  atualizar();
+}, 3000);
+
+</script>
+
+</body>
+</html>
